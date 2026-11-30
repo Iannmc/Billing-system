@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<title>Billwave | Billing &amp; automation for MikroTik ISPs</title>
+<meta name="description" content="Billwave automates PPPoE and Hotspot billing, M-Pesa payments, auto-suspend and customer SMS for small and growing ISPs.">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f7f8fc;--card:#fff;--soft:#eef0fb;--line:#e2e5f2;--ink:#12142b;--muted:#5d6382;--p:#5b5bf0;--p2:#3f3fd1;--c:#19c3e6;--g:#16a36a;--r:#ef4565;--w:#f2a516;--grad:linear-gradient(120deg,#5b5bf0,#19c3e6);--shadow:0 24px 60px rgba(60,60,160,.16);--shadow-s:0 6px 20px rgba(60,60,160,.09);--code:#0f1226;--max:1200px;--head:"Sora","Segoe UI",system-ui,sans-serif;--sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+[data-theme=dark]{--bg:#0b0d1e;--card:#12152d;--soft:#181c3a;--line:#262b52;--ink:#eceefb;--muted:#9aa0c7;--shadow:0 24px 60px rgba(0,0,0,.5);--shadow-s:0 6px 20px rgba(0,0,0,.35);--code:#070916}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;transition:background .3s,color .3s}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}ul{list-style:none}
+.wrap{width:min(var(--max),92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.1;letter-spacing:-.025em;font-weight:700}
+h2{font-size:clamp(2rem,4.4vw,3.1rem);margin:10px 0 14px}
+.tag{display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--p);background:var(--soft);padding:5px 14px;border-radius:99px}
+.lead{color:var(--muted);font-size:1.1rem;max-width:620px}.center{text-align:center}.center .lead{margin-inline:auto}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{padding:92px 0}.alt{background:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border:0;border-radius:12px;font-weight:600;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 10px 26px rgba(91,91,240,.35)}.btn-p:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(91,91,240,.45)}
+.btn-o{background:var(--card);border:2px solid var(--line)}.btn-o:hover{border-color:var(--p);color:var(--p)}
+.btn-sm{padding:8px 18px;font-size:.88rem;border-radius:10px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:500}
+header{position:sticky;top:0;z-index:300;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:1.35rem}.logo i{width:36px;height:36px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#fff;font-style:normal;font-size:1.1rem}
+.links{display:flex;gap:2px;margin-left:auto;align-items:center}.links a.l{padding:9px 14px;border-radius:10px;font-weight:500;font-size:.93rem;color:var(--muted);transition:all .2s}.links a.l:hover,.links a.l.on{background:var(--soft);color:var(--p)}
+.ic-btn{width:40px;height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-size:1rem;margin:0 8px}
+.burger{display:none;margin-left:auto;width:42px;height:42px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-size:1.2rem}
+
+.hero{padding:76px 0 40px;background:radial-gradient(700px 400px at 80% 0%,rgba(91,91,240,.18),transparent 65%),radial-gradient(600px 400px at 0% 40%,rgba(25,195,230,.14),transparent 65%)}
+.hg{display:grid;grid-template-columns:1fr 1.05fr;gap:46px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.8vw,4.5rem);margin:16px 0 18px}.hero p{color:var(--muted);font-size:1.15rem;max-width:520px;margin-bottom:26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.chk{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:.9rem}.chk span::before{content:" ";color:var(--g);font-weight:700}
+.dash{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.dtop{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line)}.dtop i{width:11px;height:11px;border-radius:50%}.dtop i:nth-child(1){background:#ff5f57}.dtop i:nth-child(2){background:#febc2e}.dtop i:nth-child(3){background:#28c840}.dtop span{margin-left:10px;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
+.dbody{padding:20px}.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.kp div{background:var(--soft);border-radius:14px;padding:12px 14px}.kp small{color:var(--muted);font-size:.74rem;display:block}.kp b{font-family:var(--head);font-size:1.15rem;display:block;white-space:nowrap}.kp em{display:block;font-style:normal;font-size:.74rem;color:var(--g);font-weight:600}
+canvas{width:100%;height:150px;display:block}
+
+.logos{padding:30px 0;border-block:1px solid var(--line)}.lg{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;color:var(--muted);font-family:var(--head);font-weight:700;opacity:.8}.lg small{width:100%;text-align:center;font-family:var(--sans);font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:.74rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;padding:60px 0 0}.stats b{font-family:var(--head);font-size:clamp(2.2rem,5vw,3.4rem);display:block;line-height:1.1}.stats span{color:var(--muted);font-size:.92rem}
+
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;transition:transform .3s,box-shadow .3s,border-color .3s}.fc:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:var(--p)}
+.fc i{font-style:normal;width:52px;height:52px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px}.fc h3{font-size:1.2rem;margin-bottom:6px}.fc p{color:var(--muted);font-size:.93rem}
+
+.demo{display:grid;grid-template-columns:240px 1fr;gap:24px;margin-top:40px;align-items:start}
+.tabs{display:grid;gap:8px}.tabs button{text-align:left;padding:14px 18px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:600;transition:all .2s;display:flex;gap:10px;align-items:center}.tabs button:hover{border-color:var(--p)}.tabs button.on{background:var(--grad);border-color:transparent;color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-s);overflow:hidden}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}.ph b{font-family:var(--head);font-size:1.1rem}
+.ph input{padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);outline:none;min-width:180px}.ph input:focus{border-color:var(--p)}
+.tw{overflow:auto;max-height:420px}table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}th{text-align:left;padding:11px 16px;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;background:var(--soft);position:sticky;top:0}td{padding:12px 16px;border-top:1px solid var(--line)}td.m{font-family:var(--mono);font-size:.82rem}
+.st{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.74rem;font-weight:700}.st.a{background:rgba(22,163,106,.14);color:var(--g)}.st.s{background:rgba(239,69,101,.14);color:var(--r)}.st.d{background:rgba(242,165,22,.16);color:#b97800}
+.pf{padding:20px}.pf pre{background:var(--code);color:#cfd6ff;border-radius:14px;padding:18px;font-family:var(--mono);font-size:.8rem;overflow:auto;line-height:1.7;white-space:pre-wrap}.pf pre .k{color:#7ee0ff}.pf pre .v{color:#ffd479}.pf pre .c{color:#6f78a8}
+.inv{padding:24px}.invc{border:1px solid var(--line);border-radius:16px;padding:22px;max-width:440px;margin-inline:auto}.invc h4{font-family:var(--head);margin-bottom:10px}.invc div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.92rem}.invc div:last-of-type{border:0;font-weight:700;font-size:1.05rem}
+.sms{padding:20px;display:grid;gap:12px}.bub{max-width:80%;padding:12px 16px;border-radius:16px 16px 16px 4px;background:var(--soft);font-size:.9rem;animation:pop .4s}.bub.me{margin-left:auto;background:var(--p);color:#fff;border-radius:16px 16px 4px 16px}.bub small{display:block;opacity:.65;font-size:.7rem;margin-top:3px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow-s)}
+.rg{margin-bottom:20px}.rg .t{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}.rg output{color:var(--p);font-family:var(--mono)}input[type=range]{width:100%;accent-color:var(--p)}
+.out{background:linear-gradient(160deg,#1c1f55,#0e1030);color:#fff;border-radius:24px;padding:32px;box-shadow:var(--shadow)}.out small{opacity:.7;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem}.out .big{font-family:var(--head);font-size:clamp(2.2rem,4.6vw,3.2rem);font-weight:800;background:linear-gradient(120deg,#9aa0ff,#7ee9ff);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1;margin:6px 0 14px}
+.out .row{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid rgba(255,255,255,.14);font-size:.92rem;gap:10px}.out .row span{opacity:.8}.out .row b{color:#7ee9ff}
+
+.bill{display:flex;justify-content:center;align-items:center;gap:14px;margin:26px 0 40px;font-weight:600;color:var(--muted)}
+.sw{position:relative;width:58px;height:32px;background:var(--soft);border:2px solid var(--line);border-radius:99px;cursor:pointer}.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--grad);transition:transform .3s}.sw.on::after{transform:translateX(26px)}
+.save{background:rgba(22,163,106,.14);color:var(--g);padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:700}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 28px;display:flex;flex-direction:column;position:relative;transition:transform .3s}.pl:hover{transform:translateY(-8px)}
+.pl.pop{border:2px solid var(--p);box-shadow:var(--shadow)}.pl.pop::before{content:"Most popular";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.74rem;font-weight:700;padding:4px 16px;border-radius:99px}
+.pl h3{font-size:1.5rem}.pl .lim{color:var(--muted);font-size:.9rem}.pr{font-family:var(--head);font-size:2.8rem;font-weight:800;margin:12px 0 2px;line-height:1}.pr small{font-family:var(--sans);font-size:.9rem;font-weight:400;color:var(--muted)}
+.pl ul{margin:16px 0 22px}.pl li{padding:7px 0;border-top:1px solid var(--line);font-size:.92rem}.pl li::before{content:" ";color:var(--g);font-weight:700}.pl .btn{margin-top:auto}
+
+.ig{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}.in{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;transition:transform .3s,border-color .3s}.in:hover{transform:translateY(-6px);border-color:var(--p)}.in i{font-style:normal;font-size:2rem;display:block;margin-bottom:8px}.in b{display:block}.in small{color:var(--muted)}
+.slider{max-width:800px;margin:40px auto 0;overflow:hidden}.slides{display:flex;transition:transform .6s}.slide{min-width:100%;padding:0 8px}.tq{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px;text-align:center}.tq p{font-family:var(--head);font-size:1.3rem;line-height:1.45;margin:0 0 18px;font-weight:600}.tq b{display:block}.tq span{color:var(--muted);font-size:.9rem}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:22px}.dots button{width:10px;height:10px;border-radius:50%;border:0;background:var(--line);transition:all .3s}.dots button.on{background:var(--p);width:30px;border-radius:99px}
+.faq{max-width:800px;margin:40px auto 0;text-align:left}.fi{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}.fq{width:100%;text-align:left;background:none;border:0;padding:19px 24px;font-weight:600;display:flex;justify-content:space-between;gap:16px}.fq::after{content:"+";font-size:1.5rem;color:var(--p);transition:transform .3s;line-height:1}.fi.open .fq::after{transform:rotate(45deg)}.fa{max-height:0;overflow:hidden;transition:max-height .35s}.fa p{padding:0 24px 20px;color:var(--muted)}
+.cta-box{background:linear-gradient(130deg,#2b2bb8,#5b5bf0 50%,#19c3e6);border-radius:32px;padding:64px 28px;text-align:center;color:#fff;box-shadow:var(--shadow)}.cta-box h2{color:#fff;margin-top:0}.cta-box p{opacity:.9;margin-bottom:24px}.cta-box .btn{background:#fff;color:var(--p2)}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}.info{display:flex;gap:14px;margin-top:22px;align-items:center}.info i{font-style:normal;width:50px;height:50px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:1.3rem;flex-shrink:0}.info b{display:block}.info span{color:var(--muted);font-size:.92rem}
+form.cf{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+.fld{margin-bottom:14px}.fld label{display:block;font-size:.78rem;font-weight:600;color:var(--muted);margin-bottom:6px}.fld input,.fld select,.fld textarea{width:100%;padding:13px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);outline:none;transition:border .2s,box-shadow .2s}.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--p);box-shadow:0 0 0 4px rgba(91,91,240,.14)}.fld textarea{min-height:90px;resize:vertical}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.err{display:none;color:var(--r);font-size:.78rem;margin-top:4px}.fld.bad .err{display:block}.fld.bad input,.fld.bad textarea{border-color:var(--r)}
+.ok-msg{display:none;margin-top:14px;padding:14px;border-radius:12px;background:rgba(22,163,106,.14);color:var(--g);font-weight:700}.hp{position:absolute;left:-9999px}
+footer{border-top:1px solid var(--line);padding:56px 0 24px}.fgd{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}footer p{margin-top:12px;font-size:.9rem;color:var(--muted);max-width:300px}footer h4{margin-bottom:12px;font-size:.95rem}footer li{margin-bottom:8px}footer li a{font-size:.9rem;color:var(--muted);transition:color .2s}footer li a:hover{color:var(--p)}
+.copy{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,140px);background:var(--ink);color:var(--bg);padding:12px 24px;border-radius:99px;box-shadow:var(--shadow);z-index:600;transition:transform .35s;white-space:nowrap;font-weight:600}#toast.show{transform:translate(-50%,0)}
+#top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:1.2rem;opacity:0;pointer-events:none;transition:opacity .3s;z-index:340}#top.show{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.reveal.show{opacity:1;transform:none}
+@media(max-width:1020px){.hg,.cg,.contact,.demo{grid-template-columns:1fr}.fg,.plans{grid-template-columns:1fr 1fr}.ig{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.fgd{grid-template-columns:1fr 1fr}.tabs{grid-template-columns:repeat(4,1fr)}.tabs button{justify-content:center;padding:12px 8px;font-size:.85rem}}
+@media(max-width:720px){section{padding:64px 0}.burger{display:block}.links{position:fixed;inset:0 0 0 22%;background:var(--bg);flex-direction:column;justify-content:center;margin:0;transform:translateX(100%);transition:transform .3s;box-shadow:-20px 0 50px rgba(0,0,0,.25);align-items:stretch;padding:30px;z-index:350}.links.open{transform:none}.fg,.plans,.ig,.f2,.fgd{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.kp{grid-template-columns:1fr}.box,.out{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header><div class="wrap nav"><a href="#home" class="logo"><i></i>Billwave</a>
+  <nav class="links" id="links"><a class="l" href="#features">Features</a><a class="l" href="#demo">Live demo</a><a class="l" href="#roi">Savings</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">FAQ</a><button class="ic-btn" id="theme" aria-label="Toggle theme"></button><a href="#contact" class="btn btn-p btn-sm">Book a demo</a></nav>
+  <button class="burger" id="burger" aria-label="Menu"></button></div></header>
+
+<main id="home">
+<section class="hero"><div class="wrap hg">
+  <div><span class="tag reveal show">Built for MikroTik ISPs</span><h1 class="reveal show">Stop chasing payments. <span class="gt">Let billing run itself.</span></h1><p class="reveal show">Billwave automates PPPoE and Hotspot billing, M-Pesa payments, auto-suspend and customer SMS, so your ISP gets paid on time without spreadsheets.</p>
+    <div class="cta reveal show"><a href="#contact" class="btn btn-p">Start free 14-day trial </a><a href="#demo" class="btn btn-o"> Try the live demo</a></div>
+    <div class="chk reveal show"><span>No credit card</span><span>Setup in under 1 hour</span><span>Works with RouterOS v6 &amp; v7</span></div></div>
+  <div class="dash reveal show"><div class="dtop"><i></i><i></i><i></i><span>billwave.app / dashboard</span></div><div class="dbody">
+    <div class="kp"><div><small>Monthly revenue</small><b id="kRev">KES 0</b><em> 12.4%</em></div><div><small>Active clients</small><b id="kAct">0</b><em> 38 this week</em></div><div><small>Collected on time</small><b id="kOn">0%</b><em> 9 pts</em></div></div>
+    <canvas id="chart" height="150"></canvas></div></div>
+</div></section>
+
+<div class="logos"><div class="wrap lg"><small>Trusted by growing ISPs across Kenya</small><span>NetBridge</span><span>Savannah Link</span><span>FiberNest</span><span>RiftWave</span><span>HomeConnect</span></div></div>
+<div class="wrap stats"><div><b class="gt" data-c="120" data-s="+">0</b><span>ISPs onboarded</span></div><div><b class="gt" data-c="48000" data-s="+">0</b><span>Subscribers billed</span></div><div><b class="gt" data-c="98" data-s="%">0</b><span>On-time collection</span></div><div><b class="gt" data-c="12" data-s="h">0</b><span>Saved per week</span></div></div>
+
+<section id="features"><div class="wrap"><div class="center reveal"><span class="tag">Features</span><h2>Everything an ISP <span class="gt">actually needs</span></h2><p class="lead">From first invoice to automatic reconnection, Billwave handles the boring parts.</p></div>
+  <div class="fg">
+    <div class="fc reveal"><i></i><h3>M-Pesa auto-payments</h3><p>Customers pay via Paybill or STK push. Payments are matched and accounts reactivated within seconds.</p></div>
+    <div class="fc reveal"><i></i><h3>Auto-suspend &amp; reconnect</h3><p>Expired accounts are disabled on your MikroTik automatically and restored the moment payment lands.</p></div>
+    <div class="fc reveal"><i></i><h3>PPPoE &amp; Hotspot</h3><p>Manage secrets, profiles, rate-limits and vouchers from one place, across multiple routers.</p></div>
+    <div class="fc reveal"><i></i><h3>SMS &amp; WhatsApp reminders</h3><p>Automatic expiry reminders, receipts and outage notices keep customers informed.</p></div>
+    <div class="fc reveal"><i></i><h3>Invoices &amp; receipts</h3><p>Branded invoices and receipts generated for every payment, ready to download or share.</p></div>
+    <div class="fc reveal"><i></i><h3>Reports &amp; analytics</h3><p>Revenue, churn, arrears and usage reports to help you grow with confidence.</p></div>
+    <div class="fc reveal"><i></i><h3>Resellers &amp; agents</h3><p>Give agents their own login, wallet and commission, with full audit logs.</p></div>
+    <div class="fc reveal"><i></i><h3>Customer portal</h3><p>Let subscribers view usage, pay bills and request upgrades on their phone.</p></div>
+    <div class="fc reveal"><i></i><h3>Local support</h3><p>Real engineers on WhatsApp who understand RouterOS and Kenyan networks.</p></div>
+  </div></div></section>
+
+<section class="alt" id="demo"><div class="wrap"><div class="center reveal"><span class="tag">Interactive demo</span><h2>See it <span class="gt">in action</span></h2><p class="lead">This is a sandbox with sample data. Click around: suspend clients, create invoices and trigger reminders.</p></div>
+  <div class="demo reveal"><div class="tabs" id="tabs"><button class="on" data-t="clients"> Clients</button><button data-t="router"> Router sync</button><button data-t="invoice"> Invoice</button><button data-t="sms"> Reminders</button></div><div class="panel" id="panel"></div></div></div></section>
+
+<section id="roi"><div class="wrap"><div class="center reveal"><span class="tag">Savings calculator</span><h2>How much are you <span class="gt">leaving on the table?</span></h2><p class="lead">Estimate the time and revenue Billwave can recover for your ISP.</p></div>
+  <div class="cg reveal"><div class="box">
+    <div class="rg"><div class="t"><span>Active subscribers</span><output id="oS">300</output></div><input type="range" id="rS" min="20" max="3000" step="10" value="300"></div>
+    <div class="rg"><div class="t"><span>Average monthly fee (KES)</span><output id="oF">2,500</output></div><input type="range" id="rF" min="500" max="10000" step="100" value="2500"></div>
+    <div class="rg"><div class="t"><span>Customers paying late today</span><output id="oL">20%</output></div><input type="range" id="rL" min="0" max="60" value="20"></div>
+    <div class="rg"><div class="t"><span>Hours spent on billing / week</span><output id="oH">10 h</output></div><input type="range" id="rH" min="1" max="50" value="10"></div></div>
+    <div class="out"><small>Estimated yearly benefit</small><div class="big" id="rTot"></div>
+      <div class="row"><span>Recovered late revenue</span><b id="rA"></b></div><div class="row"><span>Staff time saved</span><b id="rB"></b></div><div class="row"><span>Billwave yearly cost</span><b id="rC"></b></div><div class="row"><span>Payback period</span><b id="rP"></b></div>
+      <p style="font-size:.76rem;opacity:.6;margin-top:12px">Illustrative estimate based on typical results. Your numbers will vary.</p></div></div></div></section>
+
+<section class="alt" id="pricing"><div class="wrap center"><div class="reveal"><span class="tag">Pricing</span><h2>Simple, <span class="gt">subscriber-based</span> pricing</h2><p class="lead">Start free for 14 days. Pay only for the size of your network.</p></div>
+  <div class="bill"><span>Monthly</span><div class="sw" id="sw" role="switch" aria-checked="false" tabindex="0"></div><span>Yearly <span class="save">2 months free</span></span></div>
+  <div class="plans" id="plans" style="text-align:left"></div></div></section>
+
+<section id="integrations"><div class="wrap center"><div class="reveal"><span class="tag">Integrations</span><h2>Plays well with <span class="gt">your stack</span></h2></div>
+  <div class="ig"><div class="in reveal"><i></i><b>MikroTik RouterOS</b><small>API &amp; RADIUS</small></div><div class="in reveal"><i></i><b>M-Pesa Daraja</b><small>Paybill &amp; STK</small></div><div class="in reveal"><i></i><b>SMS gateways</b><small>Africa-focused</small></div><div class="in reveal"><i></i><b>WhatsApp</b><small>Notifications</small></div><div class="in reveal"><i></i><b>Email</b><small>Invoices &amp; reports</small></div><div class="in reveal"><i></i><b>Accounting</b><small>CSV &amp; API export</small></div><div class="in reveal"><i></i><b>Network maps</b><small>Coverage tools</small></div><div class="in reveal"><i></i><b>Open API</b><small>Webhooks &amp; REST</small></div></div></div></section>
+
+<section class="alt" id="reviews"><div class="wrap center"><div class="reveal"><span class="tag">Customer stories</span><h2>ISPs that <span class="gt">stopped chasing</span></h2></div>
+  <div class="slider reveal"><div class="slides" id="slides">
+    <div class="slide"><div class="tq"><p>We used to spend every month-end on calls and spreadsheets. Now accounts reconnect themselves minutes after M-Pesa payment.</p><b>Sample Owner</b><span>Regional ISP  650 subscribers</span></div></div>
+    <div class="slide"><div class="tq"><p>On-time collection went from 71% to 96% in two months. The SMS reminders alone paid for the subscription.</p><b>Sample Operator</b><span>Hotspot ISP  1,200 users</span></div></div>
+    <div class="slide"><div class="tq"><p>Setup took one afternoon. Support understood our MikroTik config straight away.</p><b>Sample Engineer</b><span>Rural wireless ISP  240 subscribers</span></div></div>
+  </div><div class="dots" id="dots"></div></div></div></section>
+
+<section id="faq"><div class="wrap center"><div class="reveal"><span class="tag">FAQ</span><h2>Questions? <span class="gt">Answered.</span></h2></div>
+  <div class="faq">
+    <div class="fi reveal"><button class="fq">Which routers does Billwave support?</button><div class="fa"><p>Any MikroTik running RouterOS v6 or v7, with PPPoE, Hotspot and Simple Queue support. Other RADIUS-capable NAS devices are available on request.</p></div></div>
+    <div class="fi reveal"><button class="fq">How do M-Pesa payments reach my account?</button><div class="fa"><p>You connect your own Paybill or Till through the Daraja API. Payments go directly to you. We never hold your money.</p></div></div>
+    <div class="fi reveal"><button class="fq">Can I migrate from spreadsheets or another system?</button><div class="fa"><p>Yes. Import clients from CSV or directly from your router secrets, and we help with the first migration free of charge.</p></div></div>
+    <div class="fi reveal"><button class="fq">What happens if the internet goes down?</button><div class="fa"><p>Your router keeps serving customers. Billwave syncs again as soon as connectivity returns, and queued actions are applied safely.</p></div></div>
+    <div class="fi reveal"><button class="fq">Is there a contract?</button><div class="fa"><p>No lock-in. Cancel any time, and export all your data whenever you like.</p></div></div>
+  </div></div></section>
+
+<section id="contact"><div class="wrap"><div class="cta-box reveal" style="margin-bottom:70px"><h2>Ready to automate your billing?</h2><p>Join ISPs who have reclaimed their evenings and their revenue.</p><a href="#contact-form" class="btn">Start free trial</a></div>
+  <div class="contact" id="contact-form"><div class="reveal"><span class="tag">Book a demo</span><h2>Talk to a <span class="gt">real engineer</span></h2><p class="lead">Tell us about your network and we will set up a personalised demo within one working day.</p>
+    <div class="info"><i></i><div><b>WhatsApp</b><span>+254 7XX XXX XXX</span></div></div><div class="info"><i></i><div><b>Email</b><span>hello@billwave.example</span></div></div><div class="info"><i></i><div><b>Support hours</b><span>MonSat  7am9pm EAT</span></div></div></div>
+    <form class="cf reveal" id="cf" name="demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="demo"><p class="hp"><label>Leave empty <input name="bot-field"></label></p>
+      <div class="f2"><div class="fld"><label>Your name</label><input id="cn" name="name"><div class="err">Please enter your name.</div></div><div class="fld"><label>ISP name</label><input id="ci" name="isp"><div class="err">Please enter your ISP name.</div></div></div>
+      <div class="f2"><div class="fld"><label>Phone (WhatsApp)</label><input id="cp" name="phone" placeholder="07XX XXX XXX"><div class="err">Enter a valid Kenyan phone number.</div></div><div class="fld"><label>Subscribers</label><select id="cs" name="size"><option>Under 100</option><option>100500</option><option>5002,000</option><option>2,000+</option></select></div></div>
+      <div class="fld"><label>Anything we should know?</label><textarea id="cm" name="message" placeholder="Routers, current billing method, goals"></textarea></div>
+      <button class="btn btn-p" type="submit" style="width:100%">Request my demo </button><div class="ok-msg" id="cok"> Thanks! We will WhatsApp you within one working day.</div></form></div></div></section>
+</main>
+
+<footer><div class="wrap"><div class="fgd"><div><a href="#home" class="logo"><i></i>Billwave</a><p>Billing and automation for MikroTik-powered ISPs.</p></div>
+  <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#demo">Live demo</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+  <div><h4>Company</h4><ul><li><a href="#reviews">Stories</a></li><li><a href="#integrations">Integrations</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="#contact">hello@billwave.example</a></li><li><a href="#contact">WhatsApp support</a></li></ul></div></div>
+  <div class="copy"><span> <span id="yr"></span> Billwave. All rights reserved.</span><span>Sample content for demonstration</span></div></div></footer>
+<button id="top" aria-label="Back to top"></button><div id="toast"></div>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2300)}
+const store={get(k,d){try{const v=localStorage.getItem('bw_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bw_'+k,JSON.stringify(v))}catch(e){}}};
+const PHONE=/^(?:\+?254|0)?[17]\d{8}$/;const kes=n=>'KES '+Math.round(n).toLocaleString('en-KE');
+
+/* theme */
+function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'':'';store.set('theme',t);drawChart()}
+$('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+
+/* chrome */
+$('#burger').onclick=()=>$('#links').classList.toggle('open');$$('#links a').forEach(a=>a.addEventListener('click',()=>$('#links').classList.remove('open')));
+const secs=$$('main section[id]');
+function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.width=(y/h*100)+'%';$('#top').classList.toggle('show',y>900);let c='';secs.forEach(s=>{if(y>=s.offsetTop-160)c=s.id});$$('#links a.l').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+c))}
+addEventListener('scroll',onScroll,{passive:true});$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
+$$('.reveal:not(.show)').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';io.observe(el)});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,t=+el.dataset.c,s=el.dataset.s||'',t0=performance.now();(function f(n){const p=Math.min((n-t0)/1700,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString('en-US')+s;if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});$$('.stats [data-c]').forEach(el=>cio.observe(el));
+
+/* hero dashboard */
+function countTo(el,t,fmt,d=1500){const t0=performance.now();(function f(n){const p=Math.min((n-t0)/d,1);el.textContent=fmt(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
+countTo($('#kRev'),1284500,v=>kes(v));countTo($('#kAct'),642,v=>Math.round(v).toLocaleString('en-US'));countTo($('#kOn'),94,v=>Math.round(v)+'%');
+const DATA=[38,44,41,52,58,55,66,72,70,81,88,96];let drawn=0;
+function drawChart(){const cv=$('#chart');if(!cv)return;const dpr=devicePixelRatio||1,w=cv.clientWidth,h=150;cv.width=w*dpr;cv.height=h*dpr;const x=cv.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,w,h);
+  const cs=getComputedStyle(document.documentElement),line=cs.getPropertyValue('--line').trim(),mut=cs.getPropertyValue('--muted').trim();
+  x.strokeStyle=line;x.lineWidth=1;for(let i=0;i<4;i++){const y=14+i*34;x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke()}
+  const step=w/(DATA.length-1),pts=DATA.map((v,i)=>[i*step,h-12-(v/100)*(h-34)]),vis=Math.max(2,Math.floor(drawn*pts.length));
+  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(91,91,240,.35)');g.addColorStop(1,'rgba(91,91,240,0)');
+  x.beginPath();x.moveTo(pts[0][0],h);for(let i=0;i<vis;i++)x.lineTo(...pts[i]);x.lineTo(pts[vis-1][0],h);x.closePath();x.fillStyle=g;x.fill();
+  const lg=x.createLinearGradient(0,0,w,0);lg.addColorStop(0,'#5b5bf0');lg.addColorStop(1,'#19c3e6');x.beginPath();pts.slice(0,vis).forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.strokeStyle=lg;x.lineWidth=3;x.lineJoin='round';x.stroke();
+  const p=pts[vis-1];x.beginPath();x.arc(p[0],p[1],5,0,7);x.fillStyle='#fff';x.fill();x.strokeStyle='#5b5bf0';x.lineWidth=3;x.stroke()}
+(function an(){const t0=performance.now();(function f(n){drawn=Math.min((n-t0)/1400,1);drawChart();if(drawn<1)requestAnimationFrame(f)})(t0)})();addEventListener('resize',drawChart);
+
+/* demo */
+const NM=['Wanjiru Kamau','Brian Otieno','Faith Mutua','Daniel Kiprop','Amina Hassan','Peter Njoroge','Grace Wambui','Samuel Ochieng','Lucy Nduku','Hassan Ali','Mercy Achieng','John Mwangi'];
+let CL=store.get('clients',null)||NM.map((n,i)=>({id:i+1,n,u:'pppoe-'+n.split(' ')[0].toLowerCase()+(i+10),pk:[1500,2500,3500,5000][i%4],s:i%5===3?'s':i%7===5?'d':'a',due:['3 Dec','8 Dec','14 Dec','1 Dec','21 Dec','28 Nov'][i%6]}));
+const PN={1500:'Home 5 Mbps',2500:'Home 10 Mbps',3500:'Plus 20 Mbps',5000:'Pro 40 Mbps'},SL={a:'Active',s:'Suspended',d:'Due soon'};
+let tab='clients',q='',sync=null,sms=[],invFor=1;
+function save(){store.set('clients',CL)}
+function panel(){const p=$('#panel');
+  if(tab==='clients'){const l=CL.filter(c=>(c.n+c.u).toLowerCase().includes(q));
+    p.innerHTML=`<div class="ph"><b>Clients <small style="color:var(--muted);font-weight:500">(${l.length})</small></b><input id="cq" placeholder="Search clients" value="${esc(q)}"></div><div class="tw"><table><tr><th>Client</th><th>PPPoE user</th><th>Plan</th><th>Status</th><th>Next due</th><th></th></tr>${l.map(c=>`<tr><td><b>${esc(c.n)}</b></td><td class="m">${c.u}</td><td>${PN[c.pk]}<br><small style="color:var(--muted)">${kes(c.pk)}/mo</small></td><td><span class="st ${c.s}">${SL[c.s]}</span></td><td>${c.due}</td><td><button class="btn btn-o btn-sm" data-tg="${c.id}">${c.s==='s'?'Reconnect':'Suspend'}</button></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px">No clients found</td></tr>'}</table></div>`;
+    const i=$('#cq');if(i){i.oninput=e=>{q=e.target.value.toLowerCase();const pos=e.target.selectionStart;panel();const n=$('#cq');n.focus();n.setSelectionRange(pos,pos)}}}
+  else if(tab==='router'){const s=CL.filter(c=>c.s==='s');
+    p.innerHTML=`<div class="ph"><b>MikroTik sync  RB5009-core</b><button class="btn btn-p btn-sm" id="doSync"> Sync now</button></div><div class="pf"><pre id="term"><span class="c"># Billwave pushes changes to RouterOS via API</span>\n${sync?sync:'<span class="c">Press "Sync now" to apply pending changes</span>'}</pre><p style="color:var(--muted);font-size:.88rem;margin-top:12px">${s.length} suspended client${s.length===1?'':'s'} will be disabled on the router. Try suspending someone in the Clients tab first.</p></div>`}
+  else if(tab==='invoice'){const c=CL.find(x=>x.id===invFor)||CL[0],vat=c.pk*.16/1.16;
+    p.innerHTML=`<div class="ph"><b>Invoice generator</b><select id="invSel" style="padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg)">${CL.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div><div class="inv"><div class="invc"><h4>INVOICE #BW-${String(1000+c.id)}</h4><div><span>Billed to</span><span>${esc(c.n)}</span></div><div><span>Plan</span><span>${PN[c.pk]}</span></div><div><span>Subtotal</span><span>${kes(c.pk-vat)}</span></div><div><span>VAT 16%</span><span>${kes(vat)}</span></div><div><span>Total due</span><span>${kes(c.pk)}</span></div><button class="btn btn-p btn-sm" id="pay" style="width:100%;margin-top:14px">Simulate M-Pesa payment</button></div></div>`}
+  else{p.innerHTML=`<div class="ph"><b>Automatic reminders</b><button class="btn btn-p btn-sm" id="snd">Send expiry reminders</button></div><div class="sms" id="smsl">${sms.length?sms.map(m=>`<div class="bub ${m.me?'me':''}">${m.t}<small>${m.time}</small></div>`).join(''):'<p style="color:var(--muted);text-align:center;padding:30px 0">No messages yet. Click the button to send reminders to clients who are due soon.</p>'}</div>`}}
+const now=()=>new Date().toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-digit'});
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));panel()};
+$('#panel').addEventListener('click',e=>{let x;
+  if(x=e.target.closest('[data-tg]')){const c=CL.find(k=>k.id===+x.dataset.tg);c.s=c.s==='s'?'a':'s';save();sync=null;panel();toast(c.s==='s'?c.n+' suspended':c.n+' reconnected')}
+  else if(e.target.id==='doSync'){const s=CL.filter(c=>c.s==='s'),a=CL.filter(c=>c.s!=='s');sync=`/ppp secret\n`+s.map(c=>`<span class="k">set</span> [find name=<span class="v">${c.u}</span>] disabled=<span class="v">yes</span>`).join('\n')+(s.length?'\n':'')+a.slice(0,3).map(c=>`<span class="k">set</span> [find name=<span class="v">${c.u}</span>] disabled=<span class="v">no</span>`).join('\n')+`\n/ppp active\n`+s.map(c=>`<span class="k">remove</span> [find name=<span class="v">${c.u}</span>]`).join('\n')+`\n<span class="c">#  ${s.length} suspended  ${CL.length-s.length} active  synced ${now()}</span>`;panel();toast('Router synced ')}
+  else if(e.target.id==='pay'){const c=CL.find(k=>k.id===invFor);c.s='a';save();toast('Payment received  '+c.n+' reconnected ');panel()}
+  else if(e.target.id==='snd'){const d=CL.filter(c=>c.s==='d'||c.s==='s').slice(0,3);if(!d.length){toast('No clients due right now');return}sms=[];d.forEach((c,i)=>{setTimeout(()=>{sms.push({t:`Hi ${esc(c.n.split(' ')[0])}, your ${PN[c.pk]} plan is due on ${c.due}. Pay ${kes(c.pk)} via Paybill 123456, acc ${c.u}.`,time:now()});panel()},i*700)});setTimeout(()=>{sms.push({me:1,t:'Payment received  Thank you! Your internet is active.',time:now()});panel()},d.length*700+300)}});
+$('#panel').addEventListener('change',e=>{if(e.target.id==='invSel'){invFor=+e.target.value;panel()}});
+panel();
+
+/* roi */
+function roi(){const s=+$('#rS').value,f=+$('#rF').value,l=+$('#rL').value,h=+$('#rH').value;$('#oS').textContent=s.toLocaleString('en-US');$('#oF').textContent=f.toLocaleString('en-US');$('#oL').textContent=l+'%';$('#oH').textContent=h+' h';
+  const late=s*f*(l/100)*12*.35,time=h*.75*52*400,cost=planFor(s).m*12,tot=late+time-cost;
+  $('#rTot').textContent=kes(Math.max(tot,0));$('#rA').textContent=kes(late);$('#rB').textContent=kes(time);$('#rC').textContent=' '+kes(cost);const mo=(late+time)/12;$('#rP').textContent=mo>0?(cost/12/mo<.1?'< 1 week':(cost/12/mo).toFixed(1)+' months'):''}
+['rS','rF','rL','rH'].forEach(i=>$('#'+i).addEventListener('input',roi));
+
+/* pricing */
+const PL=[{n:'Starter',lim:'Up to 150 subscribers',m:3500,f:['1 MikroTik router','PPPoE or Hotspot','M-Pesa auto-payments','SMS reminders (pay-as-you-go)','Email support']},{n:'Growth',lim:'Up to 1,000 subscribers',m:9500,f:['Up to 5 routers','PPPoE &amp; Hotspot vouchers','Customer portal','Reseller / agent accounts','WhatsApp support'],pop:1},{n:'Scale',lim:'1,000+ subscribers',m:24000,f:['Unlimited routers','Open API &amp; webhooks','Custom branding','Dedicated engineer','Priority 24/7 support']}];
+function planFor(s){return s<=150?PL[0]:s<=1000?PL[1]:PL[2]}
+let yearly=false;
+function plans(){$('#plans').innerHTML=PL.map((p,i)=>{const pr=yearly?p.m*10/12:p.m;return `<div class="pl ${p.pop?'pop':''}"><h3>${p.n}</h3><div class="lim">${p.lim}</div><div class="pr">${kes(pr)}<small> /mo</small></div>${yearly?`<small style="color:var(--muted)">Billed ${kes(p.m*10)} yearly</small>`:''}<ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a href="#contact-form" class="btn ${p.pop?'btn-p':'btn-o'}" data-plan="${p.n}">Start with ${p.n}</a></div>`}).join('')}
+$('#sw').onclick=()=>{yearly=!yearly;$('#sw').classList.toggle('on',yearly);$('#sw').setAttribute('aria-checked',yearly);plans()};$('#sw').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#sw').click()}};
+$('#plans').onclick=e=>{const a=e.target.closest('[data-plan]');if(a)$('#cm').value='I am interested in the '+a.dataset.plan+' plan.'};
+plans();roi();
+
+/* slider, faq, form */
+(function(){const sl=$('#slides'),n=sl.children.length,d=$('#dots');let i=0,t;for(let k=0;k<n;k++){const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));b.onclick=()=>{go(k);rs()};d.appendChild(b)}
+  function go(k){i=(k+n)%n;sl.style.transform=`translateX(-${i*100}%)`;[...d.children].forEach((x,j)=>x.classList.toggle('on',j===i))}function rs(){clearInterval(t);t=setInterval(()=>go(i+1),6000)}go(0);rs()})();
+$$('.fi').forEach(it=>$('.fq',it).onclick=()=>{const o=it.classList.contains('open');$$('.fi').forEach(x=>{x.classList.remove('open');$('.fa',x).style.maxHeight=null});if(!o){it.classList.add('open');const a=$('.fa',it);a.style.maxHeight=a.scrollHeight+'px'}});
+$('#cf').addEventListener('submit',async e=>{e.preventDefault();const g=(i,ok)=>{$('#'+i).closest('.fld').classList.toggle('bad',!ok);return ok};
+  if(![g('cn',$('#cn').value.trim().length>=2),g('ci',$('#ci').value.trim().length>=2),g('cp',PHONE.test($('#cp').value.replace(/\s/g,'')))].every(Boolean))return;
+  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(e.target)).toString()})}catch(x){}
+  $('#cok').style.display='block';e.target.reset();toast('Demo requested ')});
+['cn','ci','cp'].forEach(i=>$('#'+i).addEventListener('input',()=>$('#'+i).closest('.fld').classList.remove('bad')));
+$('#yr').textContent=new Date().getFullYear();setTheme(store.get('theme','light'));onScroll();
+</script>
+</body>
+</html>
