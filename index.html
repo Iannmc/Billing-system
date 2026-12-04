@@ -6,7 +6,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <title>Billwave | Billing &amp; automation for MikroTik ISPs</title>
-<meta name="description" content="Billwave automates PPPoE and Hotspot billing, M-Pesa payments, auto-suspend and customer SMS for small and growing ISPs.">
+<meta name="description" content="Billwave is being built to automate PPPoE and Hotspot billing, M-Pesa payments, auto-suspend and customer SMS for small and growing ISPs.">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#f7f8fc;--card:#fff;--soft:#eef0fb;--line:#e2e5f2;--ink:#12142b;--muted:#5d6382;--p:#5b5bf0;--p2:#3f3fd1;--c:#19c3e6;--g:#16a36a;--r:#ef4565;--w:#f2a516;--grad:linear-gradient(120deg,#5b5bf0,#19c3e6);--shadow:0 24px 60px rgba(60,60,160,.16);--shadow-s:0 6px 20px rgba(60,60,160,.09);--code:#0f1226;--max:1200px;--head:"Sora","Segoe UI",system-ui,sans-serif;--sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
@@ -36,7 +36,7 @@ header{position:sticky;top:0;z-index:300;background:color-mix(in srgb,var(--bg) 
 .hero{padding:76px 0 40px;background:radial-gradient(700px 400px at 80% 0%,rgba(91,91,240,.18),transparent 65%),radial-gradient(600px 400px at 0% 40%,rgba(25,195,230,.14),transparent 65%)}
 .hg{display:grid;grid-template-columns:1fr 1.05fr;gap:46px;align-items:center}
 .hero h1{font-size:clamp(2.6rem,5.8vw,4.5rem);margin:16px 0 18px}.hero p{color:var(--muted);font-size:1.15rem;max-width:520px;margin-bottom:26px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}.chk{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:.9rem}.chk span::before{content:" ";color:var(--g);font-weight:700}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.chk{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:.9rem}.chk span::before{content:"\2713  ";color:var(--g);font-weight:700}
 .dash{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
 .dtop{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--soft);border-bottom:1px solid var(--line)}.dtop i{width:11px;height:11px;border-radius:50%}.dtop i:nth-child(1){background:#ff5f57}.dtop i:nth-child(2){background:#febc2e}.dtop i:nth-child(3){background:#28c840}.dtop span{margin-left:10px;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
 .dbody{padding:20px}.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.kp div{background:var(--soft);border-radius:14px;padding:12px 14px}.kp small{color:var(--muted);font-size:.74rem;display:block}.kp b{font-family:var(--head);font-size:1.15rem;display:block;white-space:nowrap}.kp em{display:block;font-style:normal;font-size:.74rem;color:var(--g);font-weight:600}
@@ -72,9 +72,9 @@ canvas{width:100%;height:150px;display:block}
 .save{background:rgba(22,163,106,.14);color:var(--g);padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:700}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .pl{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 28px;display:flex;flex-direction:column;position:relative;transition:transform .3s}.pl:hover{transform:translateY(-8px)}
-.pl.pop{border:2px solid var(--p);box-shadow:var(--shadow)}.pl.pop::before{content:"Most popular";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.74rem;font-weight:700;padding:4px 16px;border-radius:99px}
+.pl.pop{border:2px solid var(--p);box-shadow:var(--shadow)}.pl.pop::before{content:"Recommended";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.74rem;font-weight:700;padding:4px 16px;border-radius:99px}
 .pl h3{font-size:1.5rem}.pl .lim{color:var(--muted);font-size:.9rem}.pr{font-family:var(--head);font-size:2.8rem;font-weight:800;margin:12px 0 2px;line-height:1}.pr small{font-family:var(--sans);font-size:.9rem;font-weight:400;color:var(--muted)}
-.pl ul{margin:16px 0 22px}.pl li{padding:7px 0;border-top:1px solid var(--line);font-size:.92rem}.pl li::before{content:" ";color:var(--g);font-weight:700}.pl .btn{margin-top:auto}
+.pl ul{margin:16px 0 22px}.pl li{padding:7px 0;border-top:1px solid var(--line);font-size:.92rem}.pl li::before{content:"\2713  ";color:var(--g);font-weight:700}.pl .btn{margin-top:auto}
 
 .ig{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}.in{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;transition:transform .3s,border-color .3s}.in:hover{transform:translateY(-6px);border-color:var(--p)}.in i{font-style:normal;font-size:2rem;display:block;margin-bottom:8px}.in b{display:block}.in small{color:var(--muted)}
 .slider{max-width:800px;margin:40px auto 0;overflow:hidden}.slides{display:flex;transition:transform .6s}.slide{min-width:100%;padding:0 8px}.tq{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:40px;text-align:center}.tq p{font-family:var(--head);font-size:1.3rem;line-height:1.45;margin:0 0 18px;font-weight:600}.tq b{display:block}.tq span{color:var(--muted);font-size:.9rem}
@@ -98,89 +98,78 @@ footer{border-top:1px solid var(--line);padding:56px 0 24px}.fgd{display:grid;gr
 </head>
 <body>
 <div class="prog" id="prog"></div>
-<header><div class="wrap nav"><a href="#home" class="logo"><i></i>Billwave</a>
-  <nav class="links" id="links"><a class="l" href="#features">Features</a><a class="l" href="#demo">Live demo</a><a class="l" href="#roi">Savings</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">FAQ</a><button class="ic-btn" id="theme" aria-label="Toggle theme"></button><a href="#contact" class="btn btn-p btn-sm">Book a demo</a></nav>
-  <button class="burger" id="burger" aria-label="Menu"></button></div></header>
+<header><div class="wrap nav"><a href="#home" class="logo"><i>&#8776;</i>Billwave</a>
+  <nav class="links" id="links"><a class="l" href="#features">Features</a><a class="l" href="#demo">Live demo</a><a class="l" href="#roi">Savings</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#faq">FAQ</a><button class="ic-btn" id="theme" aria-label="Toggle theme">&#127769;</button><a href="#contact" class="btn btn-p btn-sm">Book a demo</a></nav>
+  <button class="burger" id="burger" aria-label="Menu">&#9776;</button></div></header>
 
 <main id="home">
 <section class="hero"><div class="wrap hg">
-  <div><span class="tag reveal show">Built for MikroTik ISPs</span><h1 class="reveal show">Stop chasing payments. <span class="gt">Let billing run itself.</span></h1><p class="reveal show">Billwave automates PPPoE and Hotspot billing, M-Pesa payments, auto-suspend and customer SMS, so your ISP gets paid on time without spreadsheets.</p>
-    <div class="cta reveal show"><a href="#contact" class="btn btn-p">Start free 14-day trial </a><a href="#demo" class="btn btn-o"> Try the live demo</a></div>
-    <div class="chk reveal show"><span>No credit card</span><span>Setup in under 1 hour</span><span>Works with RouterOS v6 &amp; v7</span></div></div>
-  <div class="dash reveal show"><div class="dtop"><i></i><i></i><i></i><span>billwave.app / dashboard</span></div><div class="dbody">
-    <div class="kp"><div><small>Monthly revenue</small><b id="kRev">KES 0</b><em> 12.4%</em></div><div><small>Active clients</small><b id="kAct">0</b><em> 38 this week</em></div><div><small>Collected on time</small><b id="kOn">0%</b><em> 9 pts</em></div></div>
+  <div><span class="tag reveal show">Built for MikroTik ISPs</span><h1 class="reveal show">Stop chasing payments. <span class="gt">Let billing run itself.</span></h1><p class="reveal show">Billwave is being built to automate PPPoE and Hotspot billing, M-Pesa payments, auto-suspend and customer SMS, so your ISP can get paid on time without spreadsheets.</p>
+    <div class="cta reveal show"><a href="#contact" class="btn btn-p">Request early access</a><a href="#demo" class="btn btn-o"> Try the live demo</a></div>
+    <div class="chk reveal show"><span>In development</span><span>Made for MikroTik ISPs</span><span>Built in Kenya</span></div></div>
+  <div class="dash reveal show"><div class="dtop"><i></i><i></i><i></i><span>dashboard preview (sample data)</span></div><div class="dbody">
+    <div class="kp"><div><small>Monthly revenue</small><b id="kRev">KES 0</b><em>Sample</em></div><div><small>Active clients</small><b id="kAct">0</b><em>Sample</em></div><div><small>Collected on time</small><b id="kOn">0%</b><em>Sample</em></div></div>
     <canvas id="chart" height="150"></canvas></div></div>
 </div></section>
 
-<div class="logos"><div class="wrap lg"><small>Trusted by growing ISPs across Kenya</small><span>NetBridge</span><span>Savannah Link</span><span>FiberNest</span><span>RiftWave</span><span>HomeConnect</span></div></div>
-<div class="wrap stats"><div><b class="gt" data-c="120" data-s="+">0</b><span>ISPs onboarded</span></div><div><b class="gt" data-c="48000" data-s="+">0</b><span>Subscribers billed</span></div><div><b class="gt" data-c="98" data-s="%">0</b><span>On-time collection</span></div><div><b class="gt" data-c="12" data-s="h">0</b><span>Saved per week</span></div></div>
-
-<section id="features"><div class="wrap"><div class="center reveal"><span class="tag">Features</span><h2>Everything an ISP <span class="gt">actually needs</span></h2><p class="lead">From first invoice to automatic reconnection, Billwave handles the boring parts.</p></div>
+<section id="features"><div class="wrap"><div class="center reveal"><span class="tag">Planned features</span><h2>What we are <span class="gt">building</span></h2><p class="lead">From first invoice to automatic reconnection. These features are on the roadmap and not yet live.</p></div>
   <div class="fg">
-    <div class="fc reveal"><i></i><h3>M-Pesa auto-payments</h3><p>Customers pay via Paybill or STK push. Payments are matched and accounts reactivated within seconds.</p></div>
-    <div class="fc reveal"><i></i><h3>Auto-suspend &amp; reconnect</h3><p>Expired accounts are disabled on your MikroTik automatically and restored the moment payment lands.</p></div>
-    <div class="fc reveal"><i></i><h3>PPPoE &amp; Hotspot</h3><p>Manage secrets, profiles, rate-limits and vouchers from one place, across multiple routers.</p></div>
-    <div class="fc reveal"><i></i><h3>SMS &amp; WhatsApp reminders</h3><p>Automatic expiry reminders, receipts and outage notices keep customers informed.</p></div>
-    <div class="fc reveal"><i></i><h3>Invoices &amp; receipts</h3><p>Branded invoices and receipts generated for every payment, ready to download or share.</p></div>
-    <div class="fc reveal"><i></i><h3>Reports &amp; analytics</h3><p>Revenue, churn, arrears and usage reports to help you grow with confidence.</p></div>
-    <div class="fc reveal"><i></i><h3>Resellers &amp; agents</h3><p>Give agents their own login, wallet and commission, with full audit logs.</p></div>
-    <div class="fc reveal"><i></i><h3>Customer portal</h3><p>Let subscribers view usage, pay bills and request upgrades on their phone.</p></div>
-    <div class="fc reveal"><i></i><h3>Local support</h3><p>Real engineers on WhatsApp who understand RouterOS and Kenyan networks.</p></div>
+    <div class="fc reveal"><i>&#128179;</i><h3>M-Pesa auto-payments</h3><p>Customers pay via Paybill or STK push. Payments are matched and accounts reactivated within seconds.</p></div>
+    <div class="fc reveal"><i>&#128260;</i><h3>Auto-suspend &amp; reconnect</h3><p>Expired accounts are disabled on your MikroTik automatically and restored the moment payment lands.</p></div>
+    <div class="fc reveal"><i>&#128225;</i><h3>PPPoE &amp; Hotspot</h3><p>Manage secrets, profiles, rate-limits and vouchers from one place, across multiple routers.</p></div>
+    <div class="fc reveal"><i>&#128172;</i><h3>SMS &amp; WhatsApp reminders</h3><p>Automatic expiry reminders, receipts and outage notices keep customers informed.</p></div>
+    <div class="fc reveal"><i>&#129534;</i><h3>Invoices &amp; receipts</h3><p>Branded invoices and receipts generated for every payment, ready to download or share.</p></div>
+    <div class="fc reveal"><i>&#128202;</i><h3>Reports &amp; analytics</h3><p>Revenue, churn, arrears and usage reports to help you grow with confidence.</p></div>
+    <div class="fc reveal"><i>&#129309;</i><h3>Resellers &amp; agents</h3><p>Give agents their own login, wallet and commission, with full audit logs.</p></div>
+    <div class="fc reveal"><i>&#128241;</i><h3>Customer portal</h3><p>Let subscribers view usage, pay bills and request upgrades on their phone.</p></div>
+    <div class="fc reveal"><i>&#128736;</i><h3>Local support</h3><p>Talk directly on WhatsApp about your RouterOS setup and network.</p></div>
   </div></div></section>
 
 <section class="alt" id="demo"><div class="wrap"><div class="center reveal"><span class="tag">Interactive demo</span><h2>See it <span class="gt">in action</span></h2><p class="lead">This is a sandbox with sample data. Click around: suspend clients, create invoices and trigger reminders.</p></div>
-  <div class="demo reveal"><div class="tabs" id="tabs"><button class="on" data-t="clients"> Clients</button><button data-t="router"> Router sync</button><button data-t="invoice"> Invoice</button><button data-t="sms"> Reminders</button></div><div class="panel" id="panel"></div></div></div></section>
+  <div class="demo reveal"><div class="tabs" id="tabs"><button class="on" data-t="clients">&#128101; Clients</button><button data-t="router">&#128225; Router sync</button><button data-t="invoice">&#129534; Invoice</button><button data-t="sms">&#128276; Reminders</button></div><div class="panel" id="panel"></div></div></div></section>
 
-<section id="roi"><div class="wrap"><div class="center reveal"><span class="tag">Savings calculator</span><h2>How much are you <span class="gt">leaving on the table?</span></h2><p class="lead">Estimate the time and revenue Billwave can recover for your ISP.</p></div>
+<section id="roi"><div class="wrap"><div class="center reveal"><span class="tag">Savings calculator</span><h2>How much are you <span class="gt">leaving on the table?</span></h2><p class="lead">Estimate what late payments and manual billing could be costing your ISP.</p></div>
   <div class="cg reveal"><div class="box">
     <div class="rg"><div class="t"><span>Active subscribers</span><output id="oS">300</output></div><input type="range" id="rS" min="20" max="3000" step="10" value="300"></div>
     <div class="rg"><div class="t"><span>Average monthly fee (KES)</span><output id="oF">2,500</output></div><input type="range" id="rF" min="500" max="10000" step="100" value="2500"></div>
     <div class="rg"><div class="t"><span>Customers paying late today</span><output id="oL">20%</output></div><input type="range" id="rL" min="0" max="60" value="20"></div>
     <div class="rg"><div class="t"><span>Hours spent on billing / week</span><output id="oH">10 h</output></div><input type="range" id="rH" min="1" max="50" value="10"></div></div>
     <div class="out"><small>Estimated yearly benefit</small><div class="big" id="rTot"></div>
-      <div class="row"><span>Recovered late revenue</span><b id="rA"></b></div><div class="row"><span>Staff time saved</span><b id="rB"></b></div><div class="row"><span>Billwave yearly cost</span><b id="rC"></b></div><div class="row"><span>Payback period</span><b id="rP"></b></div>
-      <p style="font-size:.76rem;opacity:.6;margin-top:12px">Illustrative estimate based on typical results. Your numbers will vary.</p></div></div></div></section>
+      <div class="row"><span>Recovered late revenue</span><b id="rA"></b></div><div class="row"><span>Staff time saved</span><b id="rB"></b></div><div class="row"><span>Planned yearly cost</span><b id="rC"></b></div><div class="row"><span>Payback period</span><b id="rP"></b></div>
+      <p style="font-size:.76rem;opacity:.6;margin-top:12px">Illustration only. Assumes all late revenue is recovered, and 75% of billing hours saved at KES 400 per hour. Real results will be lower or different.</p></div></div></div></section>
 
-<section class="alt" id="pricing"><div class="wrap center"><div class="reveal"><span class="tag">Pricing</span><h2>Simple, <span class="gt">subscriber-based</span> pricing</h2><p class="lead">Start free for 14 days. Pay only for the size of your network.</p></div>
+<section class="alt" id="pricing"><div class="wrap center"><div class="reveal"><span class="tag">Pricing</span><h2>Simple, <span class="gt">subscriber-based</span> pricing</h2><p class="lead">Planned pricing, which may change before launch.</p></div>
   <div class="bill"><span>Monthly</span><div class="sw" id="sw" role="switch" aria-checked="false" tabindex="0"></div><span>Yearly <span class="save">2 months free</span></span></div>
   <div class="plans" id="plans" style="text-align:left"></div></div></section>
 
-<section id="integrations"><div class="wrap center"><div class="reveal"><span class="tag">Integrations</span><h2>Plays well with <span class="gt">your stack</span></h2></div>
-  <div class="ig"><div class="in reveal"><i></i><b>MikroTik RouterOS</b><small>API &amp; RADIUS</small></div><div class="in reveal"><i></i><b>M-Pesa Daraja</b><small>Paybill &amp; STK</small></div><div class="in reveal"><i></i><b>SMS gateways</b><small>Africa-focused</small></div><div class="in reveal"><i></i><b>WhatsApp</b><small>Notifications</small></div><div class="in reveal"><i></i><b>Email</b><small>Invoices &amp; reports</small></div><div class="in reveal"><i></i><b>Accounting</b><small>CSV &amp; API export</small></div><div class="in reveal"><i></i><b>Network maps</b><small>Coverage tools</small></div><div class="in reveal"><i></i><b>Open API</b><small>Webhooks &amp; REST</small></div></div></div></section>
-
-<section class="alt" id="reviews"><div class="wrap center"><div class="reveal"><span class="tag">Customer stories</span><h2>ISPs that <span class="gt">stopped chasing</span></h2></div>
-  <div class="slider reveal"><div class="slides" id="slides">
-    <div class="slide"><div class="tq"><p>We used to spend every month-end on calls and spreadsheets. Now accounts reconnect themselves minutes after M-Pesa payment.</p><b>Sample Owner</b><span>Regional ISP  650 subscribers</span></div></div>
-    <div class="slide"><div class="tq"><p>On-time collection went from 71% to 96% in two months. The SMS reminders alone paid for the subscription.</p><b>Sample Operator</b><span>Hotspot ISP  1,200 users</span></div></div>
-    <div class="slide"><div class="tq"><p>Setup took one afternoon. Support understood our MikroTik config straight away.</p><b>Sample Engineer</b><span>Rural wireless ISP  240 subscribers</span></div></div>
-  </div><div class="dots" id="dots"></div></div></div></section>
+<section id="integrations"><div class="wrap center"><div class="reveal"><span class="tag">Planned integrations</span><h2>Designed to work with <span class="gt">your stack</span></h2></div>
+  <div class="ig"><div class="in reveal"><i>&#128246;</i><b>MikroTik RouterOS</b><small>API &amp; RADIUS</small></div><div class="in reveal"><i>&#128178;</i><b>M-Pesa Daraja</b><small>Paybill &amp; STK</small></div><div class="in reveal"><i>&#9993;</i><b>SMS gateways</b><small>Africa-focused</small></div><div class="in reveal"><i>&#128172;</i><b>WhatsApp</b><small>Notifications</small></div><div class="in reveal"><i>&#128231;</i><b>Email</b><small>Invoices &amp; reports</small></div><div class="in reveal"><i>&#128210;</i><b>Accounting</b><small>CSV &amp; API export</small></div><div class="in reveal"><i>&#128506;</i><b>Network maps</b><small>Coverage tools</small></div><div class="in reveal"><i>&#128268;</i><b>Open API</b><small>Webhooks &amp; REST</small></div></div></div></section>
 
 <section id="faq"><div class="wrap center"><div class="reveal"><span class="tag">FAQ</span><h2>Questions? <span class="gt">Answered.</span></h2></div>
   <div class="faq">
-    <div class="fi reveal"><button class="fq">Which routers does Billwave support?</button><div class="fa"><p>Any MikroTik running RouterOS v6 or v7, with PPPoE, Hotspot and Simple Queue support. Other RADIUS-capable NAS devices are available on request.</p></div></div>
-    <div class="fi reveal"><button class="fq">How do M-Pesa payments reach my account?</button><div class="fa"><p>You connect your own Paybill or Till through the Daraja API. Payments go directly to you. We never hold your money.</p></div></div>
-    <div class="fi reveal"><button class="fq">Can I migrate from spreadsheets or another system?</button><div class="fa"><p>Yes. Import clients from CSV or directly from your router secrets, and we help with the first migration free of charge.</p></div></div>
-    <div class="fi reveal"><button class="fq">What happens if the internet goes down?</button><div class="fa"><p>Your router keeps serving customers. Billwave syncs again as soon as connectivity returns, and queued actions are applied safely.</p></div></div>
-    <div class="fi reveal"><button class="fq">Is there a contract?</button><div class="fa"><p>No lock-in. Cancel any time, and export all your data whenever you like.</p></div></div>
+    <div class="fi reveal"><button class="fq">Can I use Billwave today?</button><div class="fa"><p>Not yet. It is in development. The demo on this page uses sample data and does not connect to a router or M-Pesa. You can request early access below.</p></div></div>
+    <div class="fi reveal"><button class="fq">Which routers will it support?</button><div class="fa"><p>It is being designed for MikroTik routers running RouterOS, with PPPoE and Hotspot.</p></div></div>
+    <div class="fi reveal"><button class="fq">How will M-Pesa payments work?</button><div class="fa"><p>The plan is for you to connect your own Paybill or Till through the Daraja API, so payments go directly to you.</p></div></div>
+    <div class="fi reveal"><button class="fq">How much will it cost?</button><div class="fa"><p>The prices on this page are planned figures and may change before launch.</p></div></div>
   </div></div></section>
 
-<section id="contact"><div class="wrap"><div class="cta-box reveal" style="margin-bottom:70px"><h2>Ready to automate your billing?</h2><p>Join ISPs who have reclaimed their evenings and their revenue.</p><a href="#contact-form" class="btn">Start free trial</a></div>
-  <div class="contact" id="contact-form"><div class="reveal"><span class="tag">Book a demo</span><h2>Talk to a <span class="gt">real engineer</span></h2><p class="lead">Tell us about your network and we will set up a personalised demo within one working day.</p>
-    <div class="info"><i></i><div><b>WhatsApp</b><span>+254 7XX XXX XXX</span></div></div><div class="info"><i></i><div><b>Email</b><span>hello@billwave.example</span></div></div><div class="info"><i></i><div><b>Support hours</b><span>MonSat  7am9pm EAT</span></div></div></div>
+<section id="contact"><div class="wrap"><div class="cta-box reveal" style="margin-bottom:70px"><h2>Want to automate your billing?</h2><p>Get in early and help shape what gets built first.</p><a href="#contact-form" class="btn">Request early access</a></div>
+  <div class="contact" id="contact-form"><div class="reveal"><span class="tag">Book a demo</span><h2>Talk to a <span class="gt">real engineer</span></h2><p class="lead">Tell us about your network and we will get in touch to arrange a walkthrough.</p>
+    <div class="info"><i>&#128172;</i><div><b>WhatsApp</b><span><a href="https://wa.me/254740066302" target="_blank" rel="noopener">0740 066 302</a></span></div></div><div class="info"><i>&#128222;</i><div><b>Call</b><span><a href="tel:+254740066302">+254 740 066 302</a></span></div></div><div class="info"><i>&#9993;&#65039;</i><div><b>Email</b><span><a href="mailto:iannalwari947@gmail.com">iannalwari947@gmail.com</a></span></div></div></div>
     <form class="cf reveal" id="cf" name="demo" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="demo"><p class="hp"><label>Leave empty <input name="bot-field"></label></p>
       <div class="f2"><div class="fld"><label>Your name</label><input id="cn" name="name"><div class="err">Please enter your name.</div></div><div class="fld"><label>ISP name</label><input id="ci" name="isp"><div class="err">Please enter your ISP name.</div></div></div>
-      <div class="f2"><div class="fld"><label>Phone (WhatsApp)</label><input id="cp" name="phone" placeholder="07XX XXX XXX"><div class="err">Enter a valid Kenyan phone number.</div></div><div class="fld"><label>Subscribers</label><select id="cs" name="size"><option>Under 100</option><option>100500</option><option>5002,000</option><option>2,000+</option></select></div></div>
-      <div class="fld"><label>Anything we should know?</label><textarea id="cm" name="message" placeholder="Routers, current billing method, goals"></textarea></div>
-      <button class="btn btn-p" type="submit" style="width:100%">Request my demo </button><div class="ok-msg" id="cok"> Thanks! We will WhatsApp you within one working day.</div></form></div></div></section>
+      <div class="f2"><div class="fld"><label>Phone (WhatsApp)</label><input id="cp" name="phone" placeholder="07XX XXX XXX"><div class="err">Enter a valid Kenyan phone number.</div></div><div class="fld"><label>Subscribers</label><select id="cs" name="size"><option>Under 100</option><option>100&ndash;500</option><option>500&ndash;2,000</option><option>2,000+</option></select></div></div>
+      <div class="fld"><label>Anything we should know?</label><textarea id="cm" name="message" placeholder="Routers, current billing method, goals..."></textarea></div>
+      <button class="btn btn-p" type="submit" style="width:100%">Request my demo &#8594;</button><div class="ok-msg" id="cok">&#10003; Thanks! We will be in touch on WhatsApp.</div></form></div></div></section>
 </main>
 
-<footer><div class="wrap"><div class="fgd"><div><a href="#home" class="logo"><i></i>Billwave</a><p>Billing and automation for MikroTik-powered ISPs.</p></div>
+<footer><div class="wrap"><div class="fgd"><div><a href="#home" class="logo"><i>&#8776;</i>Billwave</a><p>Billing and automation for MikroTik-powered ISPs.</p></div>
   <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#demo">Live demo</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
-  <div><h4>Company</h4><ul><li><a href="#reviews">Stories</a></li><li><a href="#integrations">Integrations</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-  <div><h4>Contact</h4><ul><li><a href="#contact">hello@billwave.example</a></li><li><a href="#contact">WhatsApp support</a></li></ul></div></div>
-  <div class="copy"><span> <span id="yr"></span> Billwave. All rights reserved.</span><span>Sample content for demonstration</span></div></div></footer>
-<button id="top" aria-label="Back to top"></button><div id="toast"></div>
+  <div><h4>Company</h4><ul><li><a href="#integrations">Integrations</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <div><h4>Contact</h4><ul><li><a href="mailto:iannalwari947@gmail.com">iannalwari947@gmail.com</a></li><li><a href="https://wa.me/254740066302" target="_blank" rel="noopener">WhatsApp 0740 066 302</a></li></ul></div></div>
+  <div class="copy"><span>&copy; <span id="yr"></span> Billwave. All rights reserved.</span><span>In development. Demo uses sample data.</span></div></div></footer>
+<button id="top" aria-label="Back to top">&#8593;</button><div id="toast"></div>
 
 <script>
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
@@ -190,7 +179,7 @@ const store={get(k,d){try{const v=localStorage.getItem('bw_'+k);return v?JSON.pa
 const PHONE=/^(?:\+?254|0)?[17]\d{8}$/;const kes=n=>'KES '+Math.round(n).toLocaleString('en-KE');
 
 /* theme */
-function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'':'';store.set('theme',t);drawChart()}
+function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textContent=t==='dark'?'\u2600\uFE0F':'\uD83C\uDF19';store.set('theme',t);drawChart()}
 $('#theme').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
 
 /* chrome */
@@ -200,7 +189,6 @@ function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-inne
 addEventListener('scroll',onScroll,{passive:true});$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
 $$('.reveal:not(.show)').forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+'ms';io.observe(el)});
-const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,t=+el.dataset.c,s=el.dataset.s||'',t0=performance.now();(function f(n){const p=Math.min((n-t0)/1700,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString('en-US')+s;if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});$$('.stats [data-c]').forEach(el=>cio.observe(el));
 
 /* hero dashboard */
 function countTo(el,t,fmt,d=1500){const t0=performance.now();(function f(n){const p=Math.min((n-t0)/d,1);el.textContent=fmt(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
@@ -227,7 +215,7 @@ function panel(){const p=$('#panel');
     p.innerHTML=`<div class="ph"><b>Clients <small style="color:var(--muted);font-weight:500">(${l.length})</small></b><input id="cq" placeholder="Search clients" value="${esc(q)}"></div><div class="tw"><table><tr><th>Client</th><th>PPPoE user</th><th>Plan</th><th>Status</th><th>Next due</th><th></th></tr>${l.map(c=>`<tr><td><b>${esc(c.n)}</b></td><td class="m">${c.u}</td><td>${PN[c.pk]}<br><small style="color:var(--muted)">${kes(c.pk)}/mo</small></td><td><span class="st ${c.s}">${SL[c.s]}</span></td><td>${c.due}</td><td><button class="btn btn-o btn-sm" data-tg="${c.id}">${c.s==='s'?'Reconnect':'Suspend'}</button></td></tr>`).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px">No clients found</td></tr>'}</table></div>`;
     const i=$('#cq');if(i){i.oninput=e=>{q=e.target.value.toLowerCase();const pos=e.target.selectionStart;panel();const n=$('#cq');n.focus();n.setSelectionRange(pos,pos)}}}
   else if(tab==='router'){const s=CL.filter(c=>c.s==='s');
-    p.innerHTML=`<div class="ph"><b>MikroTik sync  RB5009-core</b><button class="btn btn-p btn-sm" id="doSync"> Sync now</button></div><div class="pf"><pre id="term"><span class="c"># Billwave pushes changes to RouterOS via API</span>\n${sync?sync:'<span class="c">Press "Sync now" to apply pending changes</span>'}</pre><p style="color:var(--muted);font-size:.88rem;margin-top:12px">${s.length} suspended client${s.length===1?'':'s'} will be disabled on the router. Try suspending someone in the Clients tab first.</p></div>`}
+    p.innerHTML=`<div class="ph"><b>MikroTik sync &middot; demo router (simulated)</b><button class="btn btn-p btn-sm" id="doSync"> Sync now</button></div><div class="pf"><pre id="term"><span class="c"># Billwave pushes changes to RouterOS via API</span>\n${sync?sync:'<span class="c">Press "Sync now" to apply pending changes</span>'}</pre><p style="color:var(--muted);font-size:.88rem;margin-top:12px">${s.length} suspended client${s.length===1?'':'s'} will be disabled on the router. Try suspending someone in the Clients tab first.</p></div>`}
   else if(tab==='invoice'){const c=CL.find(x=>x.id===invFor)||CL[0],vat=c.pk*.16/1.16;
     p.innerHTML=`<div class="ph"><b>Invoice generator</b><select id="invSel" style="padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg)">${CL.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${esc(x.n)}</option>`).join('')}</select></div><div class="inv"><div class="invc"><h4>INVOICE #BW-${String(1000+c.id)}</h4><div><span>Billed to</span><span>${esc(c.n)}</span></div><div><span>Plan</span><span>${PN[c.pk]}</span></div><div><span>Subtotal</span><span>${kes(c.pk-vat)}</span></div><div><span>VAT 16%</span><span>${kes(vat)}</span></div><div><span>Total due</span><span>${kes(c.pk)}</span></div><button class="btn btn-p btn-sm" id="pay" style="width:100%;margin-top:14px">Simulate M-Pesa payment</button></div></div>`}
   else{p.innerHTML=`<div class="ph"><b>Automatic reminders</b><button class="btn btn-p btn-sm" id="snd">Send expiry reminders</button></div><div class="sms" id="smsl">${sms.length?sms.map(m=>`<div class="bub ${m.me?'me':''}">${m.t}<small>${m.time}</small></div>`).join(''):'<p style="color:var(--muted);text-align:center;padding:30px 0">No messages yet. Click the button to send reminders to clients who are due soon.</p>'}</div>`}}
@@ -235,35 +223,33 @@ const now=()=>new Date().toLocaleTimeString('en-KE',{hour:'2-digit',minute:'2-di
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));panel()};
 $('#panel').addEventListener('click',e=>{let x;
   if(x=e.target.closest('[data-tg]')){const c=CL.find(k=>k.id===+x.dataset.tg);c.s=c.s==='s'?'a':'s';save();sync=null;panel();toast(c.s==='s'?c.n+' suspended':c.n+' reconnected')}
-  else if(e.target.id==='doSync'){const s=CL.filter(c=>c.s==='s'),a=CL.filter(c=>c.s!=='s');sync=`/ppp secret\n`+s.map(c=>`<span class="k">set</span> [find name=<span class="v">${c.u}</span>] disabled=<span class="v">yes</span>`).join('\n')+(s.length?'\n':'')+a.slice(0,3).map(c=>`<span class="k">set</span> [find name=<span class="v">${c.u}</span>] disabled=<span class="v">no</span>`).join('\n')+`\n/ppp active\n`+s.map(c=>`<span class="k">remove</span> [find name=<span class="v">${c.u}</span>]`).join('\n')+`\n<span class="c">#  ${s.length} suspended  ${CL.length-s.length} active  synced ${now()}</span>`;panel();toast('Router synced ')}
-  else if(e.target.id==='pay'){const c=CL.find(k=>k.id===invFor);c.s='a';save();toast('Payment received  '+c.n+' reconnected ');panel()}
-  else if(e.target.id==='snd'){const d=CL.filter(c=>c.s==='d'||c.s==='s').slice(0,3);if(!d.length){toast('No clients due right now');return}sms=[];d.forEach((c,i)=>{setTimeout(()=>{sms.push({t:`Hi ${esc(c.n.split(' ')[0])}, your ${PN[c.pk]} plan is due on ${c.due}. Pay ${kes(c.pk)} via Paybill 123456, acc ${c.u}.`,time:now()});panel()},i*700)});setTimeout(()=>{sms.push({me:1,t:'Payment received  Thank you! Your internet is active.',time:now()});panel()},d.length*700+300)}});
+  else if(e.target.id==='doSync'){const s=CL.filter(c=>c.s==='s'),a=CL.filter(c=>c.s!=='s');sync=`/ppp secret\n`+s.map(c=>`<span class="k">set</span> [find name=<span class="v">${c.u}</span>] disabled=<span class="v">yes</span>`).join('\n')+(s.length?'\n':'')+a.slice(0,3).map(c=>`<span class="k">set</span> [find name=<span class="v">${c.u}</span>] disabled=<span class="v">no</span>`).join('\n')+`\n/ppp active\n`+s.map(c=>`<span class="k">remove</span> [find name=<span class="v">${c.u}</span>]`).join('\n')+`\n<span class="c"># ${s.length} suspended, ${CL.length-s.length} active, synced ${now()}</span>`;panel();toast('Router synced \u2713')}
+  else if(e.target.id==='pay'){const c=CL.find(k=>k.id===invFor);c.s='a';save();toast('Payment received: '+c.n+' reconnected');panel()}
+  else if(e.target.id==='snd'){const d=CL.filter(c=>c.s==='d'||c.s==='s').slice(0,3);if(!d.length){toast('No clients due right now');return}sms=[];d.forEach((c,i)=>{setTimeout(()=>{sms.push({t:`Hi ${esc(c.n.split(' ')[0])}, your ${PN[c.pk]} plan is due on ${c.due}. Pay ${kes(c.pk)} via Paybill [your number], acc ${c.u}.`,time:now()});panel()},i*700)});setTimeout(()=>{sms.push({me:1,t:'Payment received. Thank you! Your internet is active.',time:now()});panel()},d.length*700+300)}});
 $('#panel').addEventListener('change',e=>{if(e.target.id==='invSel'){invFor=+e.target.value;panel()}});
 panel();
 
 /* roi */
 function roi(){const s=+$('#rS').value,f=+$('#rF').value,l=+$('#rL').value,h=+$('#rH').value;$('#oS').textContent=s.toLocaleString('en-US');$('#oF').textContent=f.toLocaleString('en-US');$('#oL').textContent=l+'%';$('#oH').textContent=h+' h';
   const late=s*f*(l/100)*12*.35,time=h*.75*52*400,cost=planFor(s).m*12,tot=late+time-cost;
-  $('#rTot').textContent=kes(Math.max(tot,0));$('#rA').textContent=kes(late);$('#rB').textContent=kes(time);$('#rC').textContent=' '+kes(cost);const mo=(late+time)/12;$('#rP').textContent=mo>0?(cost/12/mo<.1?'< 1 week':(cost/12/mo).toFixed(1)+' months'):''}
+  $('#rTot').textContent=kes(Math.max(tot,0));$('#rA').textContent=kes(late);$('#rB').textContent=kes(time);$('#rC').textContent=' '+kes(cost);const mo=(late+time)/12;$('#rP').textContent=mo>0?(cost/mo<.25?'< 1 week':(cost/mo).toFixed(1)+' months'):''}
 ['rS','rF','rL','rH'].forEach(i=>$('#'+i).addEventListener('input',roi));
 
 /* pricing */
-const PL=[{n:'Starter',lim:'Up to 150 subscribers',m:3500,f:['1 MikroTik router','PPPoE or Hotspot','M-Pesa auto-payments','SMS reminders (pay-as-you-go)','Email support']},{n:'Growth',lim:'Up to 1,000 subscribers',m:9500,f:['Up to 5 routers','PPPoE &amp; Hotspot vouchers','Customer portal','Reseller / agent accounts','WhatsApp support'],pop:1},{n:'Scale',lim:'1,000+ subscribers',m:24000,f:['Unlimited routers','Open API &amp; webhooks','Custom branding','Dedicated engineer','Priority 24/7 support']}];
+const PL=[{n:'Starter',lim:'Up to 150 subscribers',m:3500,f:['1 MikroTik router','PPPoE or Hotspot','M-Pesa auto-payments','SMS reminders (pay-as-you-go)','Email support']},{n:'Growth',lim:'Up to 1,000 subscribers',m:9500,f:['Up to 5 routers','PPPoE &amp; Hotspot vouchers','Customer portal','Reseller / agent accounts','WhatsApp support'],pop:1},{n:'Scale',lim:'1,000+ subscribers',m:24000,f:['Unlimited routers','Open API &amp; webhooks','Custom branding','Dedicated engineer','Priority support']}];
 function planFor(s){return s<=150?PL[0]:s<=1000?PL[1]:PL[2]}
 let yearly=false;
-function plans(){$('#plans').innerHTML=PL.map((p,i)=>{const pr=yearly?p.m*10/12:p.m;return `<div class="pl ${p.pop?'pop':''}"><h3>${p.n}</h3><div class="lim">${p.lim}</div><div class="pr">${kes(pr)}<small> /mo</small></div>${yearly?`<small style="color:var(--muted)">Billed ${kes(p.m*10)} yearly</small>`:''}<ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a href="#contact-form" class="btn ${p.pop?'btn-p':'btn-o'}" data-plan="${p.n}">Start with ${p.n}</a></div>`}).join('')}
+function plans(){$('#plans').innerHTML=PL.map((p,i)=>{const pr=yearly?p.m*10/12:p.m;return `<div class="pl ${p.pop?'pop':''}"><h3>${p.n}</h3><div class="lim">${p.lim}</div><div class="pr">${kes(pr)}<small> /mo</small></div>${yearly?`<small style="color:var(--muted)">Billed ${kes(p.m*10)} yearly</small>`:''}<ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul><a href="#contact-form" class="btn ${p.pop?'btn-p':'btn-o'}" data-plan="${p.n}">Ask about ${p.n}</a></div>`}).join('')}
 $('#sw').onclick=()=>{yearly=!yearly;$('#sw').classList.toggle('on',yearly);$('#sw').setAttribute('aria-checked',yearly);plans()};$('#sw').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#sw').click()}};
 $('#plans').onclick=e=>{const a=e.target.closest('[data-plan]');if(a)$('#cm').value='I am interested in the '+a.dataset.plan+' plan.'};
 plans();roi();
 
-/* slider, faq, form */
-(function(){const sl=$('#slides'),n=sl.children.length,d=$('#dots');let i=0,t;for(let k=0;k<n;k++){const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1));b.onclick=()=>{go(k);rs()};d.appendChild(b)}
-  function go(k){i=(k+n)%n;sl.style.transform=`translateX(-${i*100}%)`;[...d.children].forEach((x,j)=>x.classList.toggle('on',j===i))}function rs(){clearInterval(t);t=setInterval(()=>go(i+1),6000)}go(0);rs()})();
+/* faq, form */
 $$('.fi').forEach(it=>$('.fq',it).onclick=()=>{const o=it.classList.contains('open');$$('.fi').forEach(x=>{x.classList.remove('open');$('.fa',x).style.maxHeight=null});if(!o){it.classList.add('open');const a=$('.fa',it);a.style.maxHeight=a.scrollHeight+'px'}});
 $('#cf').addEventListener('submit',async e=>{e.preventDefault();const g=(i,ok)=>{$('#'+i).closest('.fld').classList.toggle('bad',!ok);return ok};
   if(![g('cn',$('#cn').value.trim().length>=2),g('ci',$('#ci').value.trim().length>=2),g('cp',PHONE.test($('#cp').value.replace(/\s/g,'')))].every(Boolean))return;
-  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(e.target)).toString()})}catch(x){}
-  $('#cok').style.display='block';e.target.reset();toast('Demo requested ')});
+  try{const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(e.target)).toString()});if(!res.ok)throw new Error(res.status)}catch(x){$('#cok').style.display='none';toast('Not sent. WhatsApp 0740 066 302');return}
+  $('#cok').style.display='block';e.target.reset();toast('Demo requested \u2713')});
 ['cn','ci','cp'].forEach(i=>$('#'+i).addEventListener('input',()=>$('#'+i).closest('.fld').classList.remove('bad')));
 $('#yr').textContent=new Date().getFullYear();setTheme(store.get('theme','light'));onScroll();
 </script>
